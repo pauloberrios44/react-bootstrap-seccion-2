@@ -4,20 +4,24 @@ import './App.css';
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <div className="container">
+        <div className="row mt-3">
+          <div className="col-lg-12">
+            <h2>Pagina de calculo de remuneraciones</h2>
+          </div>
+        </div>
+        <div className='row mt-3'>
+          <div className='col-lg-6'>
+            <h3>Datos sueldo bruto</h3>
+            <br></br>
+            <label htmlFor='sueldo-bruto'>Ingrese sueldo bruto</label>
+            <input type='number' id="sueldo" placeholder='Ingrese sueldo bruto'></input>
+          </div>
+          <div className='col-lg-6'>
+            <h3>Resultados</h3>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
