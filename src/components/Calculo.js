@@ -6,6 +6,9 @@ function DemoCalculoRemuneracion() {
     const [sueldoBruto, setSueldoBruto] = useState(0);
     const [gratificacionLegal, setGratificacionLegal] = useState(0);
     const [tipoPrevision, setTipoPrevision] = useState("");
+    const [bonoColacion, setBonoColacion] = useState(0);
+    const [bonoMovilizacion, setBonoMovilizacion] = useState(0);
+    const [bonoViatico, setBonoViatico] = useState(0);
 
     // porcentajes
     const porcentajeSalud = tipoPrevision == 1 ? 0.07 : 0.1;
@@ -13,6 +16,9 @@ function DemoCalculoRemuneracion() {
     const porcentajeImpuestoUnico = 0.01;
 
     // variables de resultado
+    const resultadoBonoColacion = parseInt(bonoColacion);
+    const resultadoBonoMovilizacion = parseInt(bonoMovilizacion);
+    const resultadoBonoViatico = parseInt(bonoViatico);
     const resultadoSueldoImponible = parseInt(sueldoBruto) + parseInt(gratificacionLegal);
     const resultadoDescuentoAFP = resultadoSueldoImponible * 0.1;
     const resultadoDescuentoSalud = resultadoSueldoImponible * porcentajeSalud;
@@ -20,7 +26,7 @@ function DemoCalculoRemuneracion() {
     const resultadoDescuentoImpuestoUnico = resultadoSueldoImponible * porcentajeImpuestoUnico;
 
     // Liquido a pagar
-    const liquidoAPagar = resultadoSueldoImponible - resultadoDescuentoAFP - resultadoDescuentoSalud - resultadoDescuentoSeguroCesantia - resultadoDescuentoImpuestoUnico;
+    const liquidoAPagar = resultadoSueldoImponible + resultadoBonoColacion + resultadoBonoMovilizacion + resultadoBonoViatico - resultadoDescuentoAFP - resultadoDescuentoSalud - resultadoDescuentoSeguroCesantia - resultadoDescuentoImpuestoUnico;
 
     console.log(resultadoDescuentoSalud);
 
@@ -52,6 +58,21 @@ function DemoCalculoRemuneracion() {
                             <option value={1}>Fonasa</option>
                             <option value={2}>Isapre</option>
                         </select>
+                    </div>
+
+                    <div className='form-group mt-3'>
+                        <label className='form-label' htmlFor='bonoColacion'>Bono colación</label>
+                        <input className='form-control' id='bonoColacion' name='bonoColacion' placeholder='1000000' value={bonoColacion} onChange={(e) => setBonoColacion(e.target.value)} ></input>
+                    </div>
+
+                    <div className='form-group mt-3'>
+                        <label className='form-label' htmlFor='bonoMovilizacion'>Bono movilización</label>
+                        <input className='form-control' id='bonoMovilizacion' name='bonoMovilizacion' placeholder='1000000' value={bonoMovilizacion} onChange={(e) => setBonoMovilizacion(e.target.value)} ></input>
+                    </div>
+
+                    <div className='form-group mt-3'>
+                        <label className='form-label' htmlFor='bonoViatico'>Bono viático</label>
+                        <input className='form-control' id='bonoViatico' name='bonoViatico' placeholder='1000000' value={bonoViatico} onChange={(e) => setBonoViatico(e.target.value)} ></input>
                     </div>
                 </div>
 
@@ -88,7 +109,7 @@ function DemoCalculoRemuneracion() {
                             </tr>
                             <tr>
                                 <td>5</td>
-                                <td>Impuesto único ({(porcentajeSeguroCesantia * 100).toFixed(1)}%)</td>
+                                <td>Impuesto único ({(porcentajeImpuestoUnico * 100).toFixed(1)}%)</td>
                                 <td>{resultadoDescuentoImpuestoUnico.toLocaleString()}</td>
                             </tr>
                             <tr>
