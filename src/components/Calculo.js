@@ -7,9 +7,22 @@ function DemoCalculoRemuneracion() {
     const [gratificacionLegal, setGratificacionLegal] = useState(0);
     const [tipoPrevision, setTipoPrevision] = useState("");
 
+    // porcentajes
+    const porcentajeSalud = tipoPrevision == 1 ? 0.07 : 0.1;
+    const porcentajeSeguroCesantia = 0.03;
+    const porcentajeImpuestoUnico = 0.01;
+
     // variables de resultado
     const resultadoSueldoImponible = parseInt(sueldoBruto) + parseInt(gratificacionLegal);
     const resultadoDescuentoAFP = resultadoSueldoImponible * 0.1;
+    const resultadoDescuentoSalud = resultadoSueldoImponible * porcentajeSalud;
+    const resultadoDescuentoSeguroCesantia = resultadoSueldoImponible * porcentajeSeguroCesantia;
+    const resultadoDescuentoImpuestoUnico = resultadoSueldoImponible * porcentajeImpuestoUnico;
+
+    // Liquido a pagar
+    const liquidoAPagar = resultadoSueldoImponible - resultadoDescuentoAFP - resultadoDescuentoSalud - resultadoDescuentoSeguroCesantia - resultadoDescuentoImpuestoUnico;
+
+    console.log(resultadoDescuentoSalud);
 
     return (
 
@@ -65,8 +78,22 @@ function DemoCalculoRemuneracion() {
                             </tr>
                             <tr>
                                 <td>3</td>
-                                <td>Larry the Bird</td>
-                                <td>@twitter</td>
+                                <td>Salud ({(porcentajeSalud * 100).toFixed(1)}) %</td>
+                                <td>{resultadoDescuentoSalud.toLocaleString()}</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Seguro cesantía ({(porcentajeSeguroCesantia * 100).toFixed(1)}%)</td>
+                                <td>{resultadoDescuentoSeguroCesantia.toLocaleString()}</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Impuesto único ({(porcentajeSeguroCesantia * 100).toFixed(1)}%)</td>
+                                <td>{resultadoDescuentoImpuestoUnico.toLocaleString()}</td>
+                            </tr>
+                            <tr>
+                                <td colSpan={2}>Líquido a pagar</td>
+                                <td>{liquidoAPagar.toLocaleString()}</td>
                             </tr>
                         </tbody>
                     </Table>
