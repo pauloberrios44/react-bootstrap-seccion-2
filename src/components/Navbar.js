@@ -9,12 +9,12 @@ function NavbarPrincipal() {
     return (
         <Navbar expand="lg" className="bg-body-tertiary">
             <Container>
-                <Navbar.Brand href="#home">RRHH</Navbar.Brand>
+                <Navbar.Brand href="/">RRHH</Navbar.Brand>
                 <Navbar.Toggle aria-controls="basic-navbar-nav" />
                 <Navbar.Collapse id="basic-navbar-nav">
                     <Nav className="me-auto">
-                        <Nav.Link href="#home">Inicio</Nav.Link>
-                        <Nav.Link href="#link">Caracteristicas</Nav.Link>
+                        <Nav.Link href="/">Inicio</Nav.Link>
+                        <Nav.Link href="/calculadora">Calculadora</Nav.Link>
                         <NavDropdown title="Dropdown" id="basic-nav-dropdown">
                             <NavDropdown.Item href="#action/3.1">Ver DEMO</NavDropdown.Item>
                             <NavDropdown.Item href="#action/3.2">
